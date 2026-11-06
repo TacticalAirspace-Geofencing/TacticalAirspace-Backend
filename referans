@@ -1,0 +1,12 @@
+AI:
+    +Gemini Pro:
+        -Gemini pro support the file architectures and some library implementation like; sqlalchemy,
+        declare database, base models, FastAPI dependencies.
+        -Ide settings and project configurations.
+        -needed dependencies.
+
+Google:
+    +https://www.sqlalchemy.org
+    +https://docs.sqlalchemy.org/en/21/orm/quickstart.html
+    +https://pydantic.dev/docs/validation/dev/concepts/models/
+    +https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#hash-and-verify-the-passwords
