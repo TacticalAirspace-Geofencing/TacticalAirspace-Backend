@@ -10,3 +10,10 @@ Google:
     +https://docs.sqlalchemy.org/en/21/orm/quickstart.html
     +https://pydantic.dev/docs/validation/dev/concepts/models/
     +https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#hash-and-verify-the-passwords
+
+DATAS:
+    +Geofencing:
+        -https://geojson.io/?map=10.98/40.11493/32.97956
+        -https://towardsdatascience.com/the-art-of-geofencing-in-python-e6cc237e172d/
+        -https://b0uh.github.io/python-geofencing.html  #special
+

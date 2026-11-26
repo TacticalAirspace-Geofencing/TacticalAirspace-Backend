@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr
-from typing import Optional
+from typing import Optional, List, Literal, Dict, Any
 
 #ROLE SCHEMAS:
 class RoleCreate(BaseModel):
@@ -44,6 +44,32 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     user_id: Optional[int] = None
     user_name: Optional[str] = None
+
+#GOFENCE SCHEMAS:
+class GeoJSONPolygon(BaseModel):
+    type: Literal["Polygon"] #Polygones datas which is implemented in JSON file
+    coordinates: List[List[List[float]]]
+
+class GeofenceCreate(BaseModel):
+    name: str
+    zone_type: str = "NO_FLY"
+    min_altitude: float = 0.0
+    max_altitude: float = 15000.0
+    required_clearance_level: int = 1
+    geometry: GeoJSONPolygon
+
+class GeofenceResponse(BaseModel):
+    id: int
+    name: str
+    zone_type: str
+    min_altitude: float
+    max_altitude: float
+    required_clearance_level: int
+    is_active: bool
+    geometry: Dict[str, Any]
+
+    class Config:
+        from_attributes = True # Reads db object, and convert json.
 
 #NOTE: Pydantic db_user['user_id'] >>> wrong but, Pydantic db_user.user_id >>> true. So pydantic important
 #NOTE-2: EmailStr check the email addresses "@,.com,.org...".

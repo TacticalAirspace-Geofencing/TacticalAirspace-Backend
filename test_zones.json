@@ -1,0 +1,44 @@
+[
+  {
+    "name": "İncirlik Hava Üssü",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [35.3908598, 37.0093428],
+          [35.392417, 36.9906887],
+          [35.4299837, 36.9838476],
+          [35.4478912, 37.0132285],
+          [35.4157745, 37.0227088],
+          [35.3908598, 37.0093428]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Esenboğa Havalimanı Sahası",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 6000,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [33.0067616, 40.1501292],
+          [32.9826964, 40.1277323],
+          [32.9715357, 40.1103962],
+          [32.9778136, 40.0954571],
+          [32.9962985, 40.096791],
+          [33.0112957, 40.1135971],
+          [33.0280367, 40.1367986],
+          [33.0067616, 40.1501292]
+        ]
+      ]
+    }
+  }
+]
