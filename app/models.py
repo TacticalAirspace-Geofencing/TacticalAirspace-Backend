@@ -1,6 +1,8 @@
-from sqlalchemy import Column, String, BigInteger, Boolean, ForeignKey
+from cryptography.hazmat.asn1 import Default
+from sqlalchemy import Column, String, BigInteger, Boolean, ForeignKey, Float
 from sqlalchemy.orm import relationship
 from app.database import base
+from geoalchemy2 import Geometry
 
 
 class Role(base):
@@ -22,5 +24,16 @@ class User(base):
 
     role_id = Column(BigInteger, ForeignKey("roles.id"), nullable=False)#ForeignKey
     role = relationship("Role", back_populates="users")
+
+class Geofence(base):
+    __tablename__ = "geofence"
+    id = Column(BigInteger, primary_key=True, autoincrement=True, index=True)
+    name = Column(String, nullable=False)
+    zone_type = Column(String, nullable=False, default ="NO_FLY")
+    min_altitude = Column(Float, default=0.0)
+    max_altitude = Column(Float, default=15000.0)
+    required_clearance_level = Column(BigInteger, default=1)
+    is_active = Column(Boolean, default=True)
+    geom = Column(Geometry(geometry_type="POLYGON", srid=4326), nullable=False)
 
 
