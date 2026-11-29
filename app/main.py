@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.routers import auth, geofences
+from app.routers import auth, geofences, airplanes
 from app import models
 from app.database import engine, SessionLocal
 from app.seed import seed_geofences
@@ -13,6 +13,8 @@ finally:
 
 app = FastAPI(title="Tactical Airspace Radar and Geofencing System Simulation")
 app.include_router(auth.router)
+
+app.include_router(airplanes.router)
 app.include_router(geofences.router)
 @app.get("/", tags=["root"])
 def root():

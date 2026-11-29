@@ -1,6 +1,20 @@
 from pydantic import BaseModel, EmailStr
 from typing import Optional, List, Literal, Dict, Any
 
+# OpenSky Uçak Şeması
+class AircraftSchema(BaseModel):
+    icao24: str
+    callsign: Optional[str] = "N/A"
+    longitude: float
+    latitude: float
+    altitude: float
+    velocity: float
+    heading: float
+
+class AircraftListResponse(BaseModel):
+    total: int
+    airplanes: List[AircraftSchema]
+
 #ROLE SCHEMAS:
 class RoleCreate(BaseModel):
     role_name: str

@@ -52,7 +52,7 @@ async def fetch_live_airplanes() -> List[Dict[str, Any]]:
                     lon = state[5]
                     lat = state[6]
 
-                    if lon is None or lat is None:
+                    if lon is None or lat is None:  #koordinatları eksik uçakları atlar
                         continue
 
                     airplanes.append({
@@ -68,8 +68,14 @@ async def fetch_live_airplanes() -> List[Dict[str, Any]]:
                 _cached_airplanes = airplanes
                 _last_fetch_time = current_time
                 return _cached_airplanes
-            else:
+            else: #api yanıt vermezse bellekteki veriyi döner
                 return _cached_airplanes
+
+        except Exception as e:
+            print(f"OpenSky API İstek Hatası: {e}")
+            return _cached_airplanes
+        #bağlantı koparsa veya hata çıkarsa sistemin çökmesini önler
+
 
 
 
