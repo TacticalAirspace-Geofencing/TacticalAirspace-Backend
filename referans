@@ -17,3 +17,27 @@ DATAS:
         -https://towardsdatascience.com/the-art-of-geofencing-in-python-e6cc237e172d/
         -https://b0uh.github.io/python-geofencing.html  #special
 
+------------------------------------------------------------------
+API:
+
+AI:
+    +Gemini Notebook:
+        -OpenSky REST API integration and 5-second caching logic implementation using async httpx.
+        -GeoAlchemy2 and Shapely spatial geometry module configuration and dependency troubleshooting.
+        -FastAPI OAuth2/JWT authentication testing via Swagger UI (/auth/me, /auth/login).
+        -GitHub Personal Access Token (PAT) security setup and Git version control workflows.
+
+    Google / Official Documentation:
+        +https://openskynetwork.github.io/opensky-api/
+        +https://fastapi.tiangolo.com/tutorial/security/
+        +https://geoalchemy-2.readthedocs.io/en/latest/
+        +https://shapely.readthedocs.io/en/stable/
+        +https://www.python-httpx.org/
+        +https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+
+    DATAS & TOOLS:
+        +OpenSky Live Flight Data:
+            -https://opensky-network.org/api/states/all
+        +Version Control &amp; Workspace:
+            -GitHub Repository Management & Personal Access Tokens
+            -PyCharm IDE
