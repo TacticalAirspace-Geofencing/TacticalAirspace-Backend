@@ -5,7 +5,7 @@ control + C
 Setup:
 -this program created with FastAPİ framework environment which is pycharm embedded moduls.
 
-pips:
+General pips:
 -pip install python-dotenv
 -pip install pydantic-settings
 -pip install "psycopg[binary]"
@@ -46,3 +46,6 @@ security.py:
 
 dependencies.py:
 -pip install python-multipart
+
+airplanes.oy:
+-pip install httpx
