@@ -9,7 +9,7 @@ from app.dependencies import get_current_user
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
 
-@router.post("/register",response_model=schemas.UserResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/register", response_model=schemas.UserResponse, status_code=status.HTTP_201_CREATED)
 def register(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
     existing_user = db.query(User).filter(
         or_(
@@ -17,19 +17,24 @@ def register(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
             User.email == str(user_data.email)
         )
     ).first()
-    #validate user name and emails.
     if existing_user:
         raise HTTPException(status_code=400, detail="This user name or email already exists")
-    #validate user role exist or not.
-    role = (db.query(Role)).filter(Role.id == user_data.role_id).first()
+
+    # Veritabanında belirtilen role_id var mı kontrol et, yoksa varsayılan rol oluştur
+    role = db.query(Role).filter(Role.id == user_data.role_id).first()
     if not role:
-        raise HTTPException(status_code=404, detail=f"{user_data.role_id} User not found.")
-    #registration
+        role = db.query(Role).first()
+        if not role:
+            role = Role(role_name="Operator", hierarcy_level=1, description="Default system user")
+            db.add(role)
+            db.commit()
+            db.refresh(role)
+
     new_user = User(
         user_name=user_data.user_name,
         email=str(user_data.email),
         password_hashed=security.hash_password(user_data.password),
-        role_id=user_data.role_id,
+        role_id=role.id,
         is_active=True
     )
     db.add(new_user)
@@ -39,13 +44,18 @@ def register(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=schemas.Token, status_code=status.HTTP_200_OK)
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    # OAuth2 form data
-    existing_user = db.query(User).filter(User.user_name == form_data.username).first()
+    # Hem email hem de user_name ile giriş yapılabilmesini sağla
+    existing_user = db.query(User).filter(
+        or_(
+            User.user_name == form_data.username,
+            User.email == form_data.username
+        )
+    ).first()
 
     if not existing_user or not security.verify_password(form_data.password, existing_user.password_hashed):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect username or password.",
+            detail="Incorrect email/username or password.",
             headers={"WWW-Authenticate": "Bearer"}
         )
 
@@ -57,4 +67,3 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
 @router.get("/me", response_model=schemas.UserResponse)
 def get_me(current_user: User = Depends(get_current_user)):
     return current_user
-    #return user.
