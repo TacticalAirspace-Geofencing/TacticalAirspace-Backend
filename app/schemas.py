@@ -10,6 +10,10 @@ class AircraftSchema(BaseModel):
     altitude: float
     velocity: float
     heading: float
+    is_violating: bool = False
+    severity: str | None = None
+    violated_zone_name: str | None = None
+    violated_zone_type: str | None = None
 
 class AircraftListResponse(BaseModel):
     total: int
