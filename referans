@@ -5,6 +5,7 @@ AI:
         -Ide settings and project configurations.
         -needed dependencies.
 
+
 Google:
     +https://www.sqlalchemy.org
     +https://docs.sqlalchemy.org/en/21/orm/quickstart.html
@@ -26,6 +27,7 @@ AI:
         -GeoAlchemy2 and Shapely spatial geometry module configuration and dependency troubleshooting.
         -FastAPI OAuth2/JWT authentication testing via Swagger UI (/auth/me, /auth/login).
         -GitHub Personal Access Token (PAT) security setup and Git version control workflows.
+        -Spatial buffer zone edge-case debugging and alert state transition (ACTIVE to PASSIVE) troubleshooting.
 
     Google / Official Documentation:
         +https://openskynetwork.github.io/opensky-api/
@@ -34,6 +36,7 @@ AI:
         +https://shapely.readthedocs.io/en/stable/
         +https://www.python-httpx.org/
         +https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+        +https://fastapi.tiangolo.com/tutorial/response-model/
 
     DATAS & TOOLS:
         +OpenSky Live Flight Data:
@@ -41,3 +44,5 @@ AI:
         +Version Control &amp; Workspace:
             -GitHub Repository Management & Personal Access Tokens
             -PyCharm IDE
+            -FastAPI Swagger UI (/docs) for end-to-end radar & alert lifecycle testing
+            -Custom test scenarios
