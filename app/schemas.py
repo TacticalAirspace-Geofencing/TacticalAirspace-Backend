@@ -1,19 +1,22 @@
 from pydantic import BaseModel, EmailStr
 from typing import Optional, List, Literal, Dict, Any
+from datetime import datetime
 
 # OpenSky Uçak Şeması
 class AircraftSchema(BaseModel):
     icao24: str
     callsign: Optional[str] = "N/A"
+    status: str = "SAFE"
     longitude: float
     latitude: float
     altitude: float
     velocity: float
     heading: float
     is_violating: bool = False
-    severity: str | None = None
-    violated_zone_name: str | None = None
-    violated_zone_type: str | None = None
+    severity: Optional[str] = None
+    violated_zone_id: Optional[int] = None
+    violated_zone_name: Optional[str] = None
+    violated_zone_type: Optional[str] = None
 
 class AircraftListResponse(BaseModel):
     total: int
@@ -88,6 +91,20 @@ class GeofenceResponse(BaseModel):
 
     class Config:
         from_attributes = True # Reads db object, and convert json.
+
+class AlertSessionResponse(BaseModel):
+    id: int
+    icao24: str
+    callsign: Optional[str] = None
+    geofence_id: int
+    status: str
+    severity: str
+    started_at: datetime
+    last_seen_at: datetime
+    ended_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
 
 #NOTE: Pydantic db_user['user_id'] >>> wrong but, Pydantic db_user.user_id >>> true. So pydantic important
 #NOTE-2: EmailStr check the email addresses "@,.com,.org...".

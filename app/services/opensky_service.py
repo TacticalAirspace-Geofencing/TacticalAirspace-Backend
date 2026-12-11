@@ -1,11 +1,7 @@
 import time
 import os
-from http.client import responses
-
 import httpx
 from typing import List, Dict, Any
-
-from sqlalchemy.sql.functions import current_time
 
 #türkiye hava sahası koordinat kutusu(bounding box)
 TURKEY_BBOX = {
@@ -81,10 +77,10 @@ async def fetch_live_airplanes() -> List[Dict[str, Any]]:
 
 """
 * state:    ICAO24 ➔ Uçağın transponder cihazına ait 24-bitlik benzersiz adres kodu[1][3].
-* state[4]: Callsign ➔ Uçağın çağrı işareti / uçuş kodu (Örn: "THY123")[1][3].
+* state[1]: Callsign ➔ Uçağın çağrı işareti / uçuş kodu (Örn: "THY123")[1][3].
 * state[5]: Longitude ➔ Uçağın anlık boylam koordinatı[1][3].
 * state[6]: Latitude ➔ Uçağın anlık enlem koordinatı[1][3].
 * state[7]: Barometric Altitude ➔ Barometrik basınçla ölçülen uçuş yüksekliği (metre cinsinden)[1][3].
 * state[8]: Velocity ➔ Uçağın yere göre hızı (metre/saniye cinsinden)[3].
-* state[9]: True Track / Heading ➔ Uçağın kuzeye göre pusula yön açısı (0° - 360° arası derece cinsinden)
+* state[2]: True Track / Heading ➔ Uçağın kuzeye göre pusula yön açısı (0° - 360° arası derece cinsinden)
 """

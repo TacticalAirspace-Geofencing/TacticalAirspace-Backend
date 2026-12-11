@@ -7,6 +7,7 @@ from app.models import User, Role, Geofence
 from app.schemas import AircraftListResponse
 from app.services.opensky_service import fetch_live_airplanes
 from app.services.rule_engine import evaluate_airspace_violations
+from app.services.alert_engine import process_alerts
 
 router = APIRouter(
     prefix="/airplanes",
@@ -37,10 +38,19 @@ MOCK_TEST_PLANES = [
         "callsign": "TEST-HIGH",
         "longitude": 35.4160,
         "latitude": 37.0050,
-        "altitude": 16500.0,
+        "altitude": 2500.0,
         "velocity": 250.0,
         "heading": 270.0,
     },
+    {
+        "icao24": "test04",
+        "callsign": "TEST-RISK",
+        "longitude": 33.0480,
+        "latitude": 40.1368,
+        "altitude": 2200.0,
+        "velocity": 180.0,
+        "heading": 90.0,
+    }
 ]
 
 
@@ -71,6 +81,8 @@ async def get_live_airplanes_route(
         )
 
         evaluated_airplanes = evaluate_airspace_violations(airplanes, active_geofences)
+        process_alerts(evaluated_airplanes, db) #alert session arka planda otomatik güncellenir(istek atıldıkça)
+
 
         return {
             "total": len(evaluated_airplanes),
