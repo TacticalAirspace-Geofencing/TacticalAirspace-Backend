@@ -1,6 +1,6 @@
 [
   {
-    "name": "İncirlik Hava Üssü",
+    "name": "İncirlik 10. Tanker Üs Komutanlığı",
     "zone_type": "NO_FLY",
     "min_altitude": 0,
     "max_altitude": 15000,
@@ -20,7 +20,308 @@
     }
   },
   {
-    "name": "Esenboğa Havalimanı Sahası",
+    "name": "Mürted (Akıncı) Hava Meydan Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [32.5465, 40.068],
+          [32.562, 40.0615],
+          [32.586, 40.084],
+          [32.5785, 40.0975],
+          [32.554, 40.091],
+          [32.5465, 40.068]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Eskişehir 1. Ana Jet Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [30.554, 39.776],
+          [30.598, 39.7745],
+          [30.611, 39.7855],
+          [30.595, 39.7945],
+          [30.561, 39.792],
+          [30.554, 39.776]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Konya 3. Ana Jet Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [32.543, 37.956],
+          [32.571, 37.954],
+          [32.582, 37.988],
+          [32.568, 38.004],
+          [32.546, 37.994],
+          [32.543, 37.956]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Merzifon 5. Ana Jet Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [35.498, 40.818],
+          [35.526, 40.812],
+          [35.548, 40.834],
+          [35.535, 40.846],
+          [35.505, 40.838],
+          [35.498, 40.818]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Bandırma 6. Ana Jet Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [27.962, 40.301],
+          [27.988, 40.299],
+          [27.996, 40.328],
+          [27.981, 40.337],
+          [27.964, 40.326],
+          [27.962, 40.301]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Malatya Erhaç 7. Ana Jet Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [38.068, 38.418],
+          [38.098, 38.414],
+          [38.116, 38.442],
+          [38.099, 38.456],
+          [38.072, 38.444],
+          [38.068, 38.418]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Diyarbakır 8. Ana Jet Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [40.184, 37.874],
+          [40.212, 37.872],
+          [40.221, 37.905],
+          [40.204, 37.916],
+          [40.185, 37.904],
+          [40.184, 37.874]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Balıkesir 9. Ana Jet Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 15000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [27.911, 39.601],
+          [27.936, 39.6],
+          [27.943, 39.628],
+          [27.929, 39.639],
+          [27.912, 39.627],
+          [27.911, 39.601]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Aksaz Deniz Üs Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 12000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [28.372, 36.824],
+          [28.408, 36.819],
+          [28.423, 36.842],
+          [28.404, 36.859],
+          [28.376, 36.851],
+          [28.372, 36.824]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Gölcük Donanma Komutanlığı",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 12000,
+    "required_clearance_level": 3,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [29.792, 40.713],
+          [29.832, 40.711],
+          [29.841, 40.727],
+          [29.818, 40.734],
+          [29.794, 40.726],
+          [29.792, 40.713]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Akkuyu Nükleer Güç Santrali",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 10000,
+    "required_clearance_level": 2,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [33.521, 36.134],
+          [33.554, 36.131],
+          [33.564, 36.148],
+          [33.546, 36.161],
+          [33.524, 36.153],
+          [33.521, 36.134]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Atatürk Barajı ve HES Güvenlik Sahası",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 8000,
+    "required_clearance_level": 2,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [38.295, 37.468],
+          [38.334, 37.465],
+          [38.345, 37.489],
+          [38.322, 37.501],
+          [38.298, 37.49],
+          [38.295, 37.468]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "BOTAŞ Ceyhan Petrol Terminali Sahası",
+    "zone_type": "NO_FLY",
+    "min_altitude": 0,
+    "max_altitude": 8000,
+    "required_clearance_level": 2,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [35.898, 36.851],
+          [35.932, 36.849],
+          [35.941, 36.872],
+          [35.921, 36.884],
+          [35.901, 36.874],
+          [35.898, 36.851]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "İstanbul Boğazı Stratejik Geçiş Sahası",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 12500,
+    "required_clearance_level": 2,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [28.975, 41.002],
+          [29.045, 40.998],
+          [29.082, 41.055],
+          [29.068, 41.098],
+          [29.012, 41.095],
+          [28.982, 41.045],
+          [28.975, 41.002]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Çanakkale Boğazı Stratejik Geçiş Sahası",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 12500,
+    "required_clearance_level": 2,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [26.585, 40.285],
+          [26.665, 40.28],
+          [26.715, 40.345],
+          [26.692, 40.395],
+          [26.615, 40.388],
+          [26.585, 40.285]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Esenboğa Havalimanı Sahası (ESB)",
     "zone_type": "RESTRICTED",
     "min_altitude": 0,
     "max_altitude": 6000,
@@ -37,6 +338,147 @@
           [33.0112957, 40.1135971],
           [33.0280367, 40.1367986],
           [33.0067616, 40.1501292]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "İstanbul Havalimanı Kontrol Sahası (IST)",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 4500,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [28.698, 41.228],
+          [28.758, 41.222],
+          [28.792, 41.265],
+          [28.776, 41.304],
+          [28.718, 41.301],
+          [28.695, 41.262],
+          [28.698, 41.228]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Sabiha Gökçen Havalimanı Kontrol Sahası (SAW)",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 4500,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [29.272, 40.878],
+          [29.318, 40.874],
+          [29.348, 40.902],
+          [29.334, 40.922],
+          [29.286, 40.916],
+          [29.272, 40.878]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Antalya Havalimanı Kontrol Sahası (AYT)",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 4500,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [30.774, 36.868],
+          [30.822, 36.866],
+          [30.831, 36.912],
+          [30.812, 36.932],
+          [30.778, 36.924],
+          [30.774, 36.868]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "İzmir Adnan Menderes Havalimanı Sahası (ADB)",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 4500,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [27.132, 38.268],
+          [27.174, 38.265],
+          [27.184, 38.304],
+          [27.166, 38.321],
+          [27.136, 38.312],
+          [27.132, 38.268]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Muğla Dalaman Havalimanı Sahası (DLM)",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 4000,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [28.774, 36.691],
+          [28.808, 36.689],
+          [28.816, 36.726],
+          [28.798, 36.739],
+          [28.776, 36.728],
+          [28.774, 36.691]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Trabzon Havalimanı Sahası (TZX)",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 4000,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [39.762, 40.988],
+          [39.812, 40.982],
+          [39.821, 40.998],
+          [39.796, 41.008],
+          [39.764, 41.003],
+          [39.762, 40.988]
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Gaziantep Oğuzeli Havalimanı Sahası (GZT)",
+    "zone_type": "RESTRICTED",
+    "min_altitude": 0,
+    "max_altitude": 4000,
+    "required_clearance_level": 1,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [37.452, 36.936],
+          [37.498, 36.932],
+          [37.508, 36.952],
+          [37.484, 36.962],
+          [37.454, 36.955],
+          [37.452, 36.936]
         ]
       ]
     }

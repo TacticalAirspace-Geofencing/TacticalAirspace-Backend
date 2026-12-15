@@ -7,9 +7,6 @@ from app.models import Geofence
 
 
 def seed_geofences(db: Session):
-    if db.query(Geofence).first() is not None:
-        return
-
     json_path = Path(__file__).resolve().parent.parent / "test_zones.json"
     if not json_path.exists():
         print("Warning: test_zones.json not found.")
@@ -18,18 +15,39 @@ def seed_geofences(db: Session):
     with open(json_path, "r", encoding="utf-8") as file:
         zones_data = json.load(file)
 
-    #every areas converts to Json file thanks to this method.
+    json_zone_names = {z["name"] for z in zones_data}
+    added, updated = 0, 0
+
     for zone in zones_data:
         shapely_polygon = shape(zone["geometry"])
-        new_zone = Geofence(
-            name=zone["name"],
-            zone_type=zone["zone_type"],
-            min_altitude=zone["min_altitude"],
-            max_altitude=zone["max_altitude"],
-            required_clearance_level=zone["required_clearance_level"],
-            geom=from_shape(shapely_polygon, srid=4326)
-        )
-        db.add(new_zone)
+        geom_wkb = from_shape(shapely_polygon, srid=4326)
+
+        existing = db.query(Geofence).filter(Geofence.name == zone["name"]).first()
+
+        if existing:
+            existing.zone_type = zone["zone_type"]
+            existing.min_altitude = zone["min_altitude"]
+            existing.max_altitude = zone["max_altitude"]
+            existing.required_clearance_level = zone["required_clearance_level"]
+            existing.is_active = True
+            existing.geom = geom_wkb
+            updated += 1
+        else:
+            db.add(Geofence(
+                name=zone["name"],
+                zone_type=zone["zone_type"],
+                min_altitude=zone["min_altitude"],
+                max_altitude=zone["max_altitude"],
+                required_clearance_level=zone["required_clearance_level"],
+                is_active=True,
+                geom=geom_wkb
+            ))
+            added += 1
+
+    # Önceki testlerden kalan eski poligonlar yeni poligonlarla çakışmasın diye pasife al
+    stale_zones = db.query(Geofence).filter(~Geofence.name.in_(json_zone_names)).all()
+    for old_zone in stale_zones:
+        old_zone.is_active = False
 
     db.commit()
-    print(f"{len(zones_data)} Tactical airspaces has successfully been created.")
+    print(f"Tactical airspaces synced: {added} added, {updated} updated.")
