@@ -18,6 +18,11 @@ DATAS:
         -https://towardsdatascience.com/the-art-of-geofencing-in-python-e6cc237e172d/
         -https://b0uh.github.io/python-geofencing.html  #special
 
+Tests:
+    +https://fastapi.tiangolo.com/tutorial/testing/#testing-file
+    +https://fastapi.tiangolo.com/advanced/async-tests/#in-detail
+    +https://fastapi.tiangolo.com/advanced/testing-websockets/
+
 ------------------------------------------------------------------
 API:
 

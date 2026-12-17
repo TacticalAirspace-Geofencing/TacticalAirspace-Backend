@@ -2,6 +2,9 @@
 uvicorn app.main:app --reload
 control + C
 
+*Test program run in terminal*
+.venv/bin/python -m pytest -v
+
 Setup:
 -this program created with FastAPİ framework environment which is pycharm embedded moduls.
 
@@ -105,3 +108,6 @@ seed.py:
 
 alert_engine.py & alerts.py:
 -SQLAlchemy Session & AlertSession (ACTIVE / PASSIVE state tracking)
+
+pyTest:
+pip install pytest
