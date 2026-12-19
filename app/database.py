@@ -5,16 +5,27 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
-engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-base = declarative_base() #it must be created for models.py
+if DATABASE_URL and DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
-#for fastAPI dependency.
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    pool_recycle=300,
+    pool_size=5,
+    max_overflow=5,
+    connect_args={
+        "connect_timeout": 5,
+        "prepare_threshold": None,
+    },
+)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+base = declarative_base()
+
+
 def get_db():
     db = SessionLocal()
     try:
         yield db
     finally:
         db.close()
-
-#NOT: ORM = Object-Relational Mapping; it is bridge with in classes.
