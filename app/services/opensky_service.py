@@ -3,7 +3,7 @@ import os
 import httpx
 from typing import List, Dict, Any
 
-#türkiye hava sahası koordinat kutusu(bounding box)
+# Türkiye hava sahası koordinat kutusu (bounding box)
 TURKEY_BBOX = {
     "lamin": 35.8,
     "lamax": 42.2,
@@ -11,13 +11,12 @@ TURKEY_BBOX = {
     "lomax": 44.9
 }
 
-#harita güncelleme süresi
+# Harita güncelleme süresi (OpenSky hız sınırını korumak için 20 sn)
 _cached_airplanes: List[Dict[str, Any]] = []
 _last_fetch_time: float = 0.0
-CACHE_TTL_SECONDS: float = 5.0
+CACHE_TTL_SECONDS: float = 20.0
 
 
-#map yenileme beş saniyeden kısa sürede yapıldıysa hali hazırda bellekteki bilgi gönderilir.
 async def fetch_live_airplanes() -> List[Dict[str, Any]]:
     global _cached_airplanes, _last_fetch_time
     current_time = time.time()
@@ -25,19 +24,25 @@ async def fetch_live_airplanes() -> List[Dict[str, Any]]:
     if _cached_airplanes and (current_time - _last_fetch_time < CACHE_TTL_SECONDS):
         return _cached_airplanes
 
-    #giriş bilgileri okuma kısmı
-
     username = os.getenv("OPENSKY_USERNAME")
     password = os.getenv("OPENSKY_PASSWORD")
 
     url = "https://opensky-network.org/api/states/all"
     auth = (username, password) if username and password else None
-    #sifre bulamazsa ziyaretci modunda calıstırır
+    used_auth = auth is not None
 
-    #asenkron http istemcisi ile baglantı kurma
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=15.0) as client:
         try:
-            response = await client.get(url, params=TURKEY_BBOX, auth=auth, timeout=5.0)
+            response = await client.get(url, params=TURKEY_BBOX, auth=auth)
+
+            # Railway Variables içindeki bilgi 401 verirse anonim moda düş
+            if response.status_code == 401 and auth is not None:
+                print(
+                    "[OPENSKY] Auth 401 verdi, anonim moda geçiliyor...",
+                    flush=True,
+                )
+                used_auth = False
+                response = await client.get(url, params=TURKEY_BBOX)
 
             if response.status_code == 200:
                 data = response.json()
@@ -48,7 +53,7 @@ async def fetch_live_airplanes() -> List[Dict[str, Any]]:
                     lon = state[5]
                     lat = state[6]
 
-                    if lon is None or lat is None:  #koordinatları eksik uçakları atlar
+                    if lon is None or lat is None:
                         continue
 
                     airplanes.append({
@@ -63,24 +68,25 @@ async def fetch_live_airplanes() -> List[Dict[str, Any]]:
 
                 _cached_airplanes = airplanes
                 _last_fetch_time = current_time
+                print(
+                    f"[OPENSKY] Başarılı: {len(airplanes)} uçak alındı (auth={'yes' if used_auth else 'no'}).",
+                    flush=True,
+                )
                 return _cached_airplanes
-            else: #api yanıt vermezse bellekteki veriyi döner
-                return _cached_airplanes
+
+            headers = getattr(response, "headers", {}) or {}
+            retry_after = headers.get("X-Rate-Limit-Retry-After-Seconds")
+            body_preview = (getattr(response, "text", "") or "")[:200]
+            print(
+                f"[OPENSKY] HATA Status: {response.status_code} | "
+                f"Retry-After: {retry_after} | Body: {body_preview}",
+                flush=True,
+            )
+            return _cached_airplanes
 
         except Exception as e:
-            print(f"OpenSky API İstek Hatası: {e}")
+            print(
+                f"[OPENSKY] İstek Hatası ({type(e).__name__}): {e}",
+                flush=True,
+            )
             return _cached_airplanes
-        #bağlantı koparsa veya hata çıkarsa sistemin çökmesini önler
-
-
-
-
-"""
-* state:    ICAO24 ➔ Uçağın transponder cihazına ait 24-bitlik benzersiz adres kodu[1][3].
-* state[1]: Callsign ➔ Uçağın çağrı işareti / uçuş kodu (Örn: "THY123")[1][3].
-* state[5]: Longitude ➔ Uçağın anlık boylam koordinatı[1][3].
-* state[6]: Latitude ➔ Uçağın anlık enlem koordinatı[1][3].
-* state[7]: Barometric Altitude ➔ Barometrik basınçla ölçülen uçuş yüksekliği (metre cinsinden)[1][3].
-* state[8]: Velocity ➔ Uçağın yere göre hızı (metre/saniye cinsinden)[3].
-* state[2]: True Track / Heading ➔ Uçağın kuzeye göre pusula yön açısı (0° - 360° arası derece cinsinden)
-"""
