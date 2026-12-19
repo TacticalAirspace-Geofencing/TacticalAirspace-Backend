@@ -1,3 +1,4 @@
+import logging
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 
@@ -8,6 +9,8 @@ from app.schemas import AircraftListResponse
 from app.services.opensky_service import fetch_live_airplanes
 from app.services.rule_engine import evaluate_airspace_violations
 from app.services.alert_engine import process_alerts
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/airplanes",
@@ -61,32 +64,54 @@ async def get_live_airplanes_route(
     current_user: User = Depends(get_current_user)
 ):
     try:
-        airplanes = await fetch_live_airplanes()
-        if not isinstance(airplanes, list):
-            airplanes = airplanes.get("airplanes", [])
+        raw_airplanes = await fetch_live_airplanes()
+        if isinstance(raw_airplanes, dict):
+            airplanes = raw_airplanes.get("airplanes", [])
+        elif isinstance(raw_airplanes, list):
+            airplanes = raw_airplanes
+        else:
+            airplanes = []
 
         if mock:
             airplanes = list(airplanes) + MOCK_TEST_PLANES
 
-        role = db.query(Role).filter(Role.id == current_user.role_id).first()
-        user_level = role.hierarcy_level if role else 1
-
-        active_geofences = (
+        # 1. Tüm aktif geofence'leri çek (alarm motoru yetkiden bağımsız çalışmalı)
+        all_active_geofences = (
             db.query(Geofence)
-            .filter(
-                Geofence.is_active == True,
-                Geofence.required_clearance_level <= user_level
-            )
+            .filter(Geofence.is_active == True)
             .all()
         )
 
-        evaluated_airplanes = evaluate_airspace_violations(airplanes, active_geofences)
-        process_alerts(evaluated_airplanes, db) #alert session arka planda otomatik güncellenir(istek atıldıkça)
+        # 2. Tüm ihlalleri hesapla ve alarmları tetikle
+        evaluated_airplanes = evaluate_airspace_violations(airplanes, all_active_geofences)
+        try:
+            process_alerts(evaluated_airplanes, db)
+        except Exception as alert_err:
+            # Alert kaydı hata verirse canlı radar akışını 500 ile düşürme
+            db.rollback()
+            logger.error("Alert işlenirken hata oluştu: %s", alert_err)
 
+        # 3. Kullanıcıya dönecek ihlalleri yetki seviyesine göre filtrele
+        role = db.query(Role).filter(Role.id == current_user.role_id).first()
+        user_level = role.hierarcy_level if role else 1  # Not: modelde yazım hatası varsa korundu
+
+        visible_airplanes = []
+        for plane in evaluated_airplanes:
+            plane_copy = dict(plane)
+            if isinstance(plane_copy.get("violations"), list):
+                plane_copy["violations"] = [
+                    v for v in plane_copy["violations"]
+                    if (
+                        v.get("required_clearance_level", 1)
+                        if isinstance(v, dict)
+                        else getattr(v, "required_clearance_level", 1)
+                    ) <= user_level
+                ]
+            visible_airplanes.append(plane_copy)
 
         return {
-            "total": len(evaluated_airplanes),
-            "airplanes": evaluated_airplanes
+            "total": len(visible_airplanes),
+            "airplanes": visible_airplanes
         }
     except Exception as e:
         raise HTTPException(
