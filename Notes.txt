@@ -1,0 +1,113 @@
+*Program Terminal Run Command*:
+uvicorn app.main:app --reload
+control + C
+
+*Test program run in terminal*
+.venv/bin/python -m pytest -v
+
+Setup:
+-this program created with FastAPİ framework environment which is pycharm embedded moduls.
+
+General pips:
+-pip install python-dotenv
+-pip install pydantic-settings
+-pip install "psycopg[binary]"
+-pip install "pydantic[email]"
+-pip install "python-jose[cryptography]"
+-pip install geoalchemy2 shapely
+-pip install fastapi uvicorn
+-pip install sqlalchemy
+-pip install psycopg2-binary
+-pip install passlib
+
+SUPABASE:
+-press CONNECTİON button
+-Direct connect String
+-Transaction pooler
+-type: url
+-copy shared pooler.
+
+database.py:
+-import os
+-sqlalchemy; create_engine
+-sqlalchemy.orm; sessionmark, declarative_base
+-from dotenv import load_dotenv
+
+schemas.py:
+-from pydantic import BaseModel, EmailStr
+-from typing import Optional
+
+auth.py:
+-from sqlalchemy import or_
+-from fastapi import APIRouter, Depends, HTTPException, status
+-from sqlalchemy.orm import Session
+-from app.database import get_db
+-from app.models import User, Role
+-from app import schemas, security
+-from app.dependencies import get_current_user
+-from fastapi.security import OAuth2PasswordRequestForm
+
+security.py:
+-pip install bcrypt
+-pip install "bcrypt<4.1.0"
+
+dependencies.py:
+-pip install python-multipart
+
+airplanes.py:
+-pip install httpx
+-from fastapi import APIRouter, HTTPException, Depends
+-from sqlalchemy.orm import Session
+-from app.database import get_db
+-from app.dependencies import get_current_user
+-from app.models import User, Role, Geofence
+-from app.schemas import AircraftListResponse
+-from app.services.opensky_service import fetch_live_airplanes
+-from app.services.rule_engine import evaluate_airspace_violations
+-from app.services.alert_engine import process_alerts
+
+main.py:
+-from fastapi import FastAPI
+-from app.routers import auth (and other routers)
+
+models.py:
+-from sqlalchemy import Column, String, BigInteger, Boolean, ForeignKey
+-from sqlalchemy.orm import relationship
+-from app.database import base
+
+opensky_service.py:
+-import time, os
+-import httpx
+-from typing import List, Dict, Any
+
+rule_engine.py:
+-from typing import List, Dict, Any
+-from shapely.geometry import Point
+-from geoalchemy2.shape import to_shape
+-from app.models import Geofence
+
+geofences.py:
+-from typing import List
+-from fastapi import APIRouter, Depends, HTTPException, status
+-from sqlalchemy.orm import Session
+-from shapely.geometry import mapping
+-from geoalchemy2.shape import to_shape
+-from app.database import get_db
+-from app.dependencies import get_current_user
+-from app.models import User, Role, Geofence
+-from app.schemas import GeofenceResponse
+
+seed.py:
+-import json
+-from pathlib import Path
+-from sqlalchemy.orm import Session
+-from shapely.geometry import shape
+-from geoalchemy2.shape import from_shape
+-from app.models import Geofence
+-(requires test_zones.json)
+
+alert_engine.py & alerts.py:
+-SQLAlchemy Session & AlertSession (ACTIVE / PASSIVE state tracking)
+
+pyTest:
+pip install pytest
